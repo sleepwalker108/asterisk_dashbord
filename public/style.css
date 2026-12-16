@@ -133,6 +133,64 @@ main{max-width:1600px;margin:0 auto;padding:24px;display:flex;flex-direction:col
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surface2);color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:12px 18px;font-size:14px;box-shadow:var(--shadow);display:none;max-width:calc(100vw - 32px)}
 #toast.show{display:block}
 
+/* компактний вигляд (кнопка «Компактний» у шапці): щільніше, щоб усе вміщувалось на екрані монітора */
+.compact{font-size:13px}
+.compact .head{padding:6px 16px;gap:8px 16px;max-width:none}
+.compact .brand .logo{width:28px;height:28px}
+.compact .tab{min-height:30px;padding:4px 10px;font-size:13px}
+.compact .btn{min-height:30px;padding:4px 9px;font-size:12px}
+.compact .seg{padding:2px}
+.compact .chip-user{padding:2px 2px 2px 10px}
+.compact main{max-width:none;padding:10px 16px;gap:10px}
+.compact .panels{gap:6px}
+.compact .ptog{min-height:28px;padding:3px 9px;font-size:12px}
+.compact .warn,.compact .banner{padding:8px 12px}
+.compact .grid2{gap:10px;grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.compact .card-h{padding:7px 12px}
+.compact .card-h h2{font-size:14px}
+.compact .row{padding:5px 12px}
+.compact .empty{padding:8px 12px;font-size:12px}
+.compact .ivr-row span,.compact .talk-row span{font-size:13px !important}
+.compact .tiles{gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr)) !important}
+.compact .tile{padding:6px 10px;border-radius:10px}
+.compact .tile .small{font-size:11px}
+.compact .tile .v{font-size:22px}
+.compact .cards{gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.compact .line{padding:10px;gap:8px;border-radius:12px}
+.compact .line h2{font-size:18px}
+.compact .line .small{font-size:11px}
+.compact .waitbox{padding:6px 10px;border-radius:10px}
+.compact .waitbox div[style*="font-size:14px"]{font-size:11px !important}
+.compact .waitbox .num[style*="font-size:30px"]{font-size:18px !important}
+.compact .waitnum{font-size:28px}
+.compact .info{margin-top:-2px;font-size:12px}
+.compact .three{gap:6px}
+.compact .mini{padding:4px 8px;border-radius:8px}
+.compact .mini .v{font-size:18px}
+.compact .mini .xs{font-size:11px}
+.compact .chips{gap:4px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.compact .chip{padding:4px 7px;border-radius:8px}
+.compact .chip span{font-size:12px !important}
+.compact .chip>div+div{margin-top:1px !important}
+.compact .foot4{padding-top:6px;gap:6px}
+.compact .foot4 .l{font-size:11px}
+.compact .foot4 .v{font-size:18px}
+.compact .qhead h1{font-size:20px}
+.compact .qhead .muted{font-size:12px !important}
+.compact .split{gap:10px}
+.compact .side{gap:10px}
+.compact .gh{padding:5px 12px;font-size:11px}
+.compact .gr{padding:4px 12px;font-size:13px}
+.compact .gr div[style*="font-size:16px"]{font-size:14px !important}
+.compact .badge{padding:2px 8px;font-size:12px}
+.compact .pos{width:22px;height:22px;font-size:11px}
+.compact .atiles{gap:8px}
+.compact .atile{padding:8px 12px}
+.compact .atile .num[style*="font-size:46px"],.compact .atile .num[style*="font-size:56px"]{font-size:28px !important}
+.compact .agrid{padding:5px 12px}
+.compact .st-table{font-size:13px}
+.compact .st-table th,.compact .st-table td{padding:4px 8px}
+
 /* режим для телевізорів (?tv=1): весь екран, без кнопок, великі цифри */
 #root.tv{height:100vh;overflow:hidden}
 .tv main{max-width:none;padding:16px 22px;gap:16px}

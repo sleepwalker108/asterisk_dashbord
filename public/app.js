@@ -9,6 +9,7 @@
     user: null, role: null,
     view: 'all',
     theme: load('qd-theme', null) || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'),
+    compact: load('qd-compact', false), // компактний вигляд для робочих комп'ютерів
     showQueues: load('qd-showQueues', true),
     showCalls: load('qd-showCalls', true),
     snap: null, offset: 0, wsOk: false,
@@ -139,7 +140,8 @@
   // ---------- рендер ----------
   function render() {
     const idle = $root.classList.contains('idle');
-    $root.className = (ui.theme === 'light' ? 't-light' : 't-dark') + (ui.tv ? ' tv' : '') + (ui.tv && idle ? ' idle' : '');
+    $root.className = (ui.theme === 'light' ? 't-light' : 't-dark') + (ui.tv ? ' tv' : '') + (ui.tv && idle ? ' idle' : '')
+      + (!ui.tv && ui.compact ? ' compact' : '');
     if (!ui.user) { if (!document.getElementById('loginName')) $app.innerHTML = loginView(); return; }
     // поки кнопка натиснута, не перемальовуємо — інакше клік «загубиться»
     if (ui.pointerDown) { ui.pendingRender = true; return; }
@@ -205,6 +207,10 @@
         <div class="seg" role="group" aria-label="Тема">
           <button class="btn${ui.theme !== 'light' ? ' on' : ''}" data-act="theme" data-id="dark" aria-pressed="${ui.theme !== 'light'}">Темна</button>
           <button class="btn${ui.theme === 'light' ? ' on' : ''}" data-act="theme" data-id="light" aria-pressed="${ui.theme === 'light'}">Світла</button>
+        </div>
+        <div class="seg" role="group" aria-label="Розмір">
+          <button class="btn${!ui.compact ? ' on' : ''}" data-act="size" data-id="normal" aria-pressed="${!ui.compact}" title="Звичайний розмір">Звичайний</button>
+          <button class="btn${ui.compact ? ' on' : ''}" data-act="size" data-id="compact" aria-pressed="${!!ui.compact}" title="Компактно: усе на одному екрані, як у MonAst">Компактний</button>
         </div>
         <button class="btn" data-act="tvOn" title="Відкрити цю сторінку у вигляді для телевізора">📺 Режим ТВ</button>
         <div class="chip-user"><div><div style="font-size:13px;font-weight:600">${esc(ui.user)}</div>
@@ -761,6 +767,7 @@
       case 'tvOn': location.href = tvUrl(true); break;
       case 'tvOff': location.href = tvUrl(false); break;
       case 'theme': ui.theme = d.id; save('qd-theme', d.id); render(); break;
+      case 'size': ui.compact = d.id === 'compact'; save('qd-compact', ui.compact); render(); break;
       case 'panel': {
         const other = d.id === 'showQueues' ? 'showCalls' : 'showQueues';
         if (ui[d.id] && !ui[other]) { toast('Має бути ввімкнена хоча б одна панель'); break; }
