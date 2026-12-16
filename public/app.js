@@ -208,10 +208,6 @@
           <button class="btn${ui.theme !== 'light' ? ' on' : ''}" data-act="theme" data-id="dark" aria-pressed="${ui.theme !== 'light'}">Темна</button>
           <button class="btn${ui.theme === 'light' ? ' on' : ''}" data-act="theme" data-id="light" aria-pressed="${ui.theme === 'light'}">Світла</button>
         </div>
-        <div class="seg" role="group" aria-label="Розмір">
-          <button class="btn${!ui.compact ? ' on' : ''}" data-act="size" data-id="normal" aria-pressed="${!ui.compact}" title="Звичайний розмір">Звичайний</button>
-          <button class="btn${ui.compact ? ' on' : ''}" data-act="size" data-id="compact" aria-pressed="${!!ui.compact}" title="Компактно: усе на одному екрані, як у MonAst">Компактний</button>
-        </div>
         <button class="btn" data-act="tvOn" title="Відкрити цю сторінку у вигляді для телевізора">📺 Режим ТВ</button>
         <div class="chip-user"><div><div style="font-size:13px;font-weight:600">${esc(ui.user)}</div>
           <div class="xs" style="font-weight:600;color:${isAdmin() ? 'var(--paused)' : 'var(--muted)'}">${isAdmin() ? 'Адміністратор' : 'Оператор'}</div></div>
@@ -280,7 +276,10 @@
     const nQ = scope.reduce((a, l) => a + l.waiting.length, 0);
     const nC = scope.reduce((a, l) => a + l.ivr.length + l.members.filter((m) => m.caller).length, 0);
     const b = (key, label, n) => `<button class="btn ptog${ui[key] ? ' on' : ''}" data-act="panel" data-id="${key}" aria-pressed="${ui[key]}"><span class="box">${ui[key] ? '✓' : ''}</span><span>${label}</span><span class="cnt num">${n}</span></button>`;
-    return `<div class="panels" role="group" aria-label="Панелі"><span class="small muted" style="margin-right:4px">Показати:</span>${b('showQueues', 'Черги', nQ)}${b('showCalls', 'Дзвінки', nC)}</div>`;
+    return `<div class="panels" role="group" aria-label="Панелі"><span class="small muted" style="margin-right:4px">Показати:</span>${b('showQueues', 'Черги', nQ)}${b('showCalls', 'Дзвінки', nC)}
+      <div class="seg size-seg" role="group" aria-label="Розмір"><span class="small muted" style="padding:0 6px 0 4px">Вигляд:</span>
+        <button class="btn${!ui.compact ? ' on' : ''}" data-act="size" data-id="normal" aria-pressed="${!ui.compact}" title="Звичайний розмір">Звичайний</button>
+        <button class="btn${ui.compact ? ' on' : ''}" data-act="size" data-id="compact" aria-pressed="${!!ui.compact}" title="Компактно: усе на одному екрані, як у MonAst">Компактний</button></div></div>`;
   }
 
   function callsPanel(s, line) {
@@ -358,7 +357,35 @@
     return `<div class="info"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--call)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="num">${txt}</span></div>`;
   }
 
+  // компактна картка лінії, як у MonAst: оператори списком, цифри в один рядок
+  function lineCardCompact(l, c, s) {
+    const hot = l.waiting.length > 0;
+    const numC = hot ? waitColor(Math.max(20, c.longest)) : 'var(--text)';
+    const st = (label, v, col) => `<span class="lc-s"><span class="dot" style="background:${col}"></span>${label} <b style="color:${col}">${v}</b></span>`;
+    const rows = l.members.map((m) => {
+      const k = keyOf(m), x = ST[k];
+      return `<tr style="background:${tint(x.c, 7)}"><td class="lc-ext">${esc(m.ext)}</td>
+        <td style="color:${x.c};font-weight:600"><span class="dot" style="background:${x.c}"></span>${x.l}</td>
+        <td class="num">${since(k === 'paused' ? m.pausedSince : m.since)}</td>
+        <td class="num muted">${m.caller ? esc(m.caller) : ''}</td>
+        <td class="num muted" style="text-align:right">${m.calls} дзв.</td></tr>`;
+    }).join('');
+    return `<article class="line lc">
+      <div class="lc-h"><div><h2>${esc(l.title)}</h2><div class="xs muted">Черга ${esc(l.queue)} · ${l.members.length} оп.</div></div>
+        <div class="lc-wait${hot ? ' hot' : ''}"><span class="xs muted">Чекають</span><b class="num" style="color:${numC}">${l.waiting.length}</b>${hot ? `<span class="num small">${fmt(c.longest)}</span>` : ''}</div>
+        <button class="btn" data-act="view" data-id="${esc(l.id)}">Відкрити</button></div>
+      <div class="lc-sum num">${st('Вільні', c.free, 'var(--free)')}${st('Розмова', c.onCall, 'var(--call)')}${st('Пауза', c.paused, 'var(--paused)')}${c.unavail ? st('Недоступні', c.unavail, 'var(--unavail)') : ''}${l.ivr.length ? st('IVR', l.ivr.length, 'var(--ivr)') : ''}</div>
+      ${transferInfo(l, s)}
+      ${rows ? `<table class="lc-t"><tbody>${rows}</tbody></table>` : '<div class="small muted">Операторів у черзі немає</div>'}
+      <div class="lc-f num"><span>Прийнято <b>${l.stats.completed}</b></span>
+        <span>Втрачено <b style="color:${l.stats.abandoned ? 'var(--danger)' : 'inherit'}">${l.stats.abandoned}</b></span>
+        <span>Кинули в IVR <b style="color:${l.stats.ivrDrop ? 'var(--ivr)' : 'inherit'}">${l.stats.ivrDrop}</b></span>
+        <span>Сер. оч. <b>${fmt(l.stats.holdAvg)}</b></span></div>
+    </article>`;
+  }
+
   function lineCard(l, c, s) {
+    if (ui.compact && !ui.tv) return lineCardCompact(l, c, s);
     const hot = l.waiting.length > 0;
     const numC = hot ? waitColor(Math.max(20, c.longest)) : 'var(--text)';
     return `<article class="line">

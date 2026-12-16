@@ -135,13 +135,13 @@ main{max-width:1600px;margin:0 auto;padding:24px;display:flex;flex-direction:col
 
 /* компактний вигляд (кнопка «Компактний» у шапці): щільніше, щоб усе вміщувалось на екрані монітора */
 .compact{font-size:13px}
-.compact .head{padding:6px 16px;gap:8px 16px;max-width:none}
+.compact .head{padding:6px 16px;gap:8px 16px;max-width:1440px}
 .compact .brand .logo{width:28px;height:28px}
 .compact .tab{min-height:30px;padding:4px 10px;font-size:13px}
 .compact .btn{min-height:30px;padding:4px 9px;font-size:12px}
 .compact .seg{padding:2px}
 .compact .chip-user{padding:2px 2px 2px 10px}
-.compact main{max-width:none;padding:10px 16px;gap:10px}
+.compact main{max-width:1440px;padding:10px 16px;gap:10px}
 .compact .panels{gap:6px}
 .compact .ptog{min-height:28px;padding:3px 9px;font-size:12px}
 .compact .warn,.compact .banner{padding:8px 12px}
@@ -233,3 +233,29 @@ main{max-width:1600px;margin:0 auto;padding:24px;display:flex;flex-direction:col
   .foot4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .waitnum{font-size:44px}
 }
+
+/* перемикач вигляду в рядку «Показати» */
+.size-seg{margin-left:auto;align-items:center}
+.compact .size-seg .btn{min-height:26px}
+/* компактна картка лінії (як у MonAst) */
+.compact .cards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.lc{gap:6px !important}
+.lc-h{display:flex;align-items:center;gap:10px}
+.lc-h>div:first-child{flex:1;min-width:0}
+.lc-h h2{margin:0;line-height:1.1}
+.lc-wait{display:flex;align-items:baseline;gap:6px;padding:3px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--border)}
+.lc-wait b{font-size:20px;line-height:1}
+.lc-wait.hot{border-color:var(--ring)}
+.lc-sum{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text2)}
+.lc-s{display:inline-flex;align-items:center;gap:5px}
+.lc-s .dot{width:7px;height:7px}
+.lc-s b{font-size:14px}
+.lc-t{width:100%;border-collapse:separate;border-spacing:0 2px;font-size:12px}
+.lc-t td{padding:2px 6px;white-space:nowrap}
+.lc-t td:first-child{border-radius:6px 0 0 6px}
+.lc-t td:last-child{border-radius:0 6px 6px 0}
+.lc-t .dot{width:6px;height:6px;margin-right:5px;display:inline-block;vertical-align:middle}
+.lc-ext{font-weight:700;font-size:13px;width:44px}
+.lc-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border-top:1px solid var(--border);padding-top:5px;font-size:12px;color:var(--text2)}
+.lc-f b{color:var(--text);font-size:14px}
+.compact .lc .info{font-size:11px;margin:0}
